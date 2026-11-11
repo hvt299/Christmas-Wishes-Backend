@@ -1,19 +1,36 @@
-import { IsNotEmpty, IsOptional, IsString, IsEnum } from 'class-validator';
+import {
+    IsNotEmpty,
+    IsOptional,
+    IsString,
+    IsMongoId,
+    MaxLength,
+} from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class CreateWishDto {
-    @ApiProperty({ example: 'Chúc mọi người một mùa Giáng Sinh an lành! ❄️', description: 'Nội dung điều ước' })
-    @IsString()
-    @IsNotEmpty({ message: 'Lời chúc không được để trống' })
-    message!: string;
+    @ApiProperty({
+        example: '65a1b2c3d4e5f6a7b8c9d0e1',
+        description: 'ID hộp quà chứa lời ước',
+    })
+    @IsMongoId({ message: 'ID hộp quà không hợp lệ!' })
+    giftId: string;
 
-    @ApiPropertyOptional({ example: 'star', description: 'Loại đồ trang trí (star, ball, sock, tree...)' })
+    @ApiProperty({
+        example: 'Chúc mọi người một mùa Giáng Sinh an lành! ❄️',
+        description: 'Nội dung điều ước',
+    })
+    @IsString()
+    @IsNotEmpty({ message: 'Lời chúc không được để trống!' })
+    @MaxLength(2000)
+    message: string;
+
+    @ApiPropertyOptional({
+        example: 'star',
+        description: 'Loại đồ trang trí',
+        default: 'star',
+    })
     @IsString()
     @IsOptional()
+    @MaxLength(50)
     decorationType?: string;
-
-    @ApiPropertyOptional({ example: '65a1b2c3d4e5f6g7h8i9j0k1', description: 'ID người dùng (nếu đã đăng nhập, bỏ trống nếu là ẩn danh)' })
-    @IsString()
-    @IsOptional()
-    userId?: string;
 }

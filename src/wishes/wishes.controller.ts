@@ -1,44 +1,142 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Post,
+  Patch,
+  Param,
+  Delete,
+  Req,
+  UseGuards,
+  UnauthorizedException,
+  ForbiddenException,
+} from '@nestjs/common';
+import { Request } from 'express';
+import { AuthGuard } from '@nestjs/passport';
+import {
+  ApiTags,
+  ApiOperation,
+  ApiParam,
+  ApiBearerAuth,
+} from '@nestjs/swagger';
+
 import { WishesService } from './wishes.service';
 import { CreateWishDto } from './dto/create-wish.dto';
 import { UpdateWishDto } from './dto/update-wish.dto';
-import { ApiTags, ApiOperation, ApiParam } from '@nestjs/swagger';
+
+interface AuthenticatedRequest extends Request {
+  user: {
+    userId?: string;
+    sub?: string;
+    role?: string;
+  };
+}
 
 @ApiTags('Wishes')
 @Controller('wishes')
 export class WishesController {
-  constructor(private readonly wishesService: WishesService) { }
+  constructor(
+    private readonly wishesService: WishesService,
+  ) { }
 
   @Post()
-  @ApiOperation({ summary: 'Treo một điều ước lên cây thông (Hỗ trợ ẩn danh)' })
-  create(@Body() createWishDto: CreateWishDto) {
-    return this.wishesService.create(createWishDto);
+  @UseGuards(AuthGuard('jwt'))
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Tạo lời ước cho hộp quà (Bắt buộc đăng nhập)' })
+  create(
+    @Body() dto: CreateWishDto,
+    @Req() req: AuthenticatedRequest,
+  ) {
+    const userId = req.user?.userId ?? req.user?.sub;
+
+    if (!userId) {
+      throw new UnauthorizedException('Không tìm thấy user ID trong JWT');
+    }
+
+    return this.wishesService.create(dto, userId);
   }
 
   @Get()
-  @ApiOperation({ summary: 'Lấy danh sách tất cả điều ước trên cây' })
-  findAll() {
+  @UseGuards(AuthGuard('jwt'))
+  @ApiBearerAuth()
+  @ApiOperation({
+    summary: 'Lấy danh sách điều ước (Cần đăng nhập)',
+  })
+  findAll(@Req() req: AuthenticatedRequest) {
+    if (req.user?.role !== 'ADMIN') {
+      throw new ForbiddenException(
+        'Bạn không có quyền truy cập API này',
+      );
+    }
+
     return this.wishesService.findAll();
   }
 
+
   @Get(':id')
-  @ApiOperation({ summary: 'Xem chi tiết một điều ước' })
-  @ApiParam({ name: 'id', description: 'MongoDB ObjectId của điều ước' })
-  findOne(@Param('id') id: string) {
-    return this.wishesService.findOne(id);
+  @UseGuards(AuthGuard('jwt'))
+  @ApiBearerAuth()
+  @ApiOperation({
+    summary: 'Chủ cây xem điều ước; nội dung tuân theo thời điểm công khai',
+  })
+  @ApiParam({
+    name: 'id',
+    description: 'MongoDB ObjectId của điều ước',
+  })
+  findOne(
+    @Param('id') id: string,
+    @Req() req: AuthenticatedRequest,
+  ) {
+    const userId = req.user?.userId ?? req.user?.sub;
+
+    if (!userId) {
+      throw new UnauthorizedException(
+        'Không tìm thấy user ID trong JWT',
+      );
+    }
+
+    return this.wishesService.findOne(id, userId);
   }
 
   @Patch(':id')
-  @ApiOperation({ summary: 'Sửa điều ước' })
-  @ApiParam({ name: 'id', description: 'MongoDB ObjectId của điều ước' })
-  update(@Param('id') id: string, @Body() updateWishDto: UpdateWishDto) {
-    return this.wishesService.update(id, updateWishDto);
+  @UseGuards(AuthGuard('jwt'))
+  @ApiBearerAuth()
+  update(
+    @Param('id') id: string,
+    @Body() dto: UpdateWishDto,
+    @Req() req: AuthenticatedRequest,
+  ) {
+    const userId = req.user?.userId ?? req.user?.sub;
+
+    if (!userId) {
+      throw new UnauthorizedException('Không tìm thấy user ID trong JWT');
+    }
+
+    return this.wishesService.update(
+      id,
+      userId,
+      req.user.role,
+      dto,
+    );
   }
 
   @Delete(':id')
-  @ApiOperation({ summary: 'Gỡ điều ước khỏi cây' })
-  @ApiParam({ name: 'id', description: 'MongoDB ObjectId của điều ước' })
-  remove(@Param('id') id: string) {
-    return this.wishesService.remove(id);
+  @UseGuards(AuthGuard('jwt'))
+  @ApiBearerAuth()
+  remove(
+    @Param('id') id: string,
+    @Req() req: AuthenticatedRequest,
+  ) {
+    const userId = req.user?.userId ?? req.user?.sub;
+
+    if (!userId) {
+      throw new UnauthorizedException('Không tìm thấy user ID trong JWT');
+    }
+
+    return this.wishesService.remove(
+      id,
+      userId,
+      req.user.role,
+    );
   }
 }

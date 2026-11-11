@@ -1,4 +1,4 @@
-import { Controller, Post, Body, Get, Patch, UseGuards, Request } from '@nestjs/common';
+import { Controller, Post, Body, Get, Patch, Put, UseGuards, Request } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
 import { UpdateProfileDto } from './dto/update-profile.dto';
 import { ChangePasswordDto } from './dto/change-password.dto';
@@ -35,6 +35,7 @@ export class UsersController {
 
   @UseGuards(AuthGuard('jwt'))
   @Patch('profile')
+  @Put('profile')
   @ApiOperation({ summary: 'Cập nhật thông tin cá nhân' })
   updateProfile(@Request() req: any, @Body() updateProfileDto: UpdateProfileDto) {
     return this.usersService.updateProfile(req.user.userId, updateProfileDto);
