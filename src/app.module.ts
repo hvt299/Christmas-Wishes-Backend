@@ -9,6 +9,7 @@ import { EmailModule } from './email/email.module';
 import { GiftsModule } from './gifts/gifts.module';
 import { WishesModule } from './wishes/wishes.module';
 import { TreesModule } from './trees/trees.module';
+import { GamesModule } from './games/games.module';
 
 @Module({
   imports: [
@@ -30,6 +31,7 @@ import { TreesModule } from './trees/trees.module';
     GiftsModule,
     WishesModule,
     TreesModule,
+    GamesModule,
   ],
   controllers: [AppController],
   providers: [AppService],
