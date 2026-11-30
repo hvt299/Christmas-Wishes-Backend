@@ -1,77 +1,191 @@
-import { Controller, Get, Post, Body, Param, Delete, Put, UseGuards, Req, Query } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Param,
+  Delete,
+  Put,
+  Patch,
+  UseGuards,
+  Req,
+  Query,
+  UnauthorizedException,
+  ForbiddenException,
+} from '@nestjs/common';
+import { AuthGuard } from '@nestjs/passport';
+import {
+  ApiTags,
+  ApiOperation,
+  ApiBearerAuth,
+  ApiQuery,
+  ApiParam,
+} from '@nestjs/swagger';
+import { Request } from 'express';
+
 import { GiftsService } from './gifts.service';
 import { CreateGiftDto } from './dto/create-gift.dto';
 import { UpdateGiftDto } from './dto/update-gift.dto';
-import { AuthGuard } from '@nestjs/passport';
-import { ApiTags, ApiOperation, ApiBearerAuth, ApiQuery, ApiParam } from '@nestjs/swagger';
+
+interface AuthenticatedRequest extends Request {
+  user: {
+    userId?: string;
+    sub?: string;
+    role?: string;
+  };
+}
 
 @ApiTags('Gifts')
+@ApiBearerAuth()
+@UseGuards(AuthGuard('jwt'))
 @Controller('gifts')
 export class GiftsController {
-  constructor(private readonly giftsService: GiftsService) { }
+  constructor(
+    private readonly giftsService: GiftsService,
+  ) { }
+
+  private getUserId(
+    req: AuthenticatedRequest,
+  ): string {
+    const userId =
+      req.user?.userId ?? req.user?.sub;
+
+    if (!userId) {
+      throw new UnauthorizedException(
+        'Không tìm thấy user ID trong JWT!',
+      );
+    }
+
+    return userId;
+  }
 
   @Post()
-  @UseGuards(AuthGuard('jwt'))
-  @ApiBearerAuth()
-  @ApiOperation({ summary: 'Tạo hộp quà mới (Cần đăng nhập)' })
-  create(@Body() createGiftDto: CreateGiftDto, @Req() req: any) {
-    return this.giftsService.create(createGiftDto, req.user.userId);
+  @ApiOperation({
+    summary: 'Gửi quà đến cây Giáng sinh',
+  })
+  create(
+    @Body() dto: CreateGiftDto,
+    @Req() req: AuthenticatedRequest,
+  ) {
+    return this.giftsService.create(
+      dto,
+      this.getUserId(req),
+    );
   }
 
   @Get()
-  @UseGuards(AuthGuard('jwt'))
-  @ApiBearerAuth()
-  @ApiOperation({ summary: 'Lấy danh sách hộp quà của tôi (Cần đăng nhập)' })
-  findMyGifts(@Req() req: any) {
-    return this.giftsService.findMyGifts(req.user.userId);
+  @ApiOperation({
+    summary: 'Lấy danh sách quà đã gửi',
+  })
+  async findMyGifts(
+    @Req() req: AuthenticatedRequest,
+  ): Promise<{ data: any[] }> {
+    const data = await this.giftsService.findMyGifts(
+      this.getUserId(req),
+    );
+    return { data };
   }
 
   @Get('search-users')
-  @UseGuards(AuthGuard('jwt'))
-  @ApiBearerAuth()
-  @ApiOperation({ summary: 'Tìm kiếm người dùng để gửi quà' })
-  @ApiQuery({ name: 'q', required: true, description: 'Nhập tên hoặc email cần tìm' })
-  searchUsers(@Query('q') query: string) {
+  @ApiOperation({
+    summary: 'Tìm người dùng để gửi quà',
+  })
+  @ApiQuery({
+    name: 'q',
+    required: true,
+    description: 'Tên hoặc email người nhận',
+  })
+  searchUsers(
+    @Query('q') query: string,
+  ) {
     return this.giftsService.searchUsers(query);
   }
 
   @Get('admin/all')
-  @ApiOperation({ summary: 'Lấy tất cả hộp quà (Dành cho Admin)' })
-  findAll() {
+  @ApiOperation({
+    summary: 'Lấy tất cả quà (Admin)',
+  })
+  findAll(
+    @Req() req: AuthenticatedRequest,
+  ) {
+    if (req.user?.role !== 'ADMIN') {
+      throw new ForbiddenException(
+        'Bạn không có quyền truy cập!',
+      );
+    }
+
     return this.giftsService.findAll();
   }
 
   @Get(':id')
-  @ApiOperation({ summary: 'Xem chi tiết / Mở hộp quà' })
-  @ApiParam({ name: 'id', description: 'ID của hộp quà (MongoDB ObjectId)' })
-  @ApiQuery({ name: 'view', required: false, description: 'Truyền "edit" để chỉ xem form sửa, không tính là Mở quà' })
-  async findOne(
+  @ApiOperation({
+    summary: 'Xem chi tiết hộp quà',
+  })
+  @ApiParam({
+    name: 'id',
+    description: 'MongoDB ObjectId của hộp quà',
+  })
+  @ApiQuery({
+    name: 'view',
+    required: false,
+    description:
+      'Truyền edit để xem mà không đánh dấu đã mở',
+  })
+  findOne(
     @Param('id') id: string,
-    @Query('view') view: string
+    @Query('view') view: string,
+    @Req() req: AuthenticatedRequest,
   ) {
-    const isOpening = view !== 'edit';
-    return this.giftsService.findOne(id, isOpening);
+    return this.giftsService.findOne(
+      id,
+      this.getUserId(req),
+      view !== 'edit',
+    );
   }
 
   @Put(':id')
-  @UseGuards(AuthGuard('jwt'))
-  @ApiBearerAuth()
-  @ApiOperation({ summary: 'Sửa nội dung quà (Chính chủ)' })
-  @ApiParam({ name: 'id', description: 'ID của hộp quà' })
-  async updateGift(
+  @ApiOperation({
+    summary: 'Sửa quà do mình gửi (PUT)',
+  })
+  updateGiftPut(
     @Param('id') id: string,
-    @Body() updateData: UpdateGiftDto,
-    @Req() req: any
-  ) {
-    return this.giftsService.updateGift(req.user.userId, id, updateData);
+    @Body() dto: UpdateGiftDto,
+    @Req() req: AuthenticatedRequest,
+  ): Promise<any> {
+    return this.giftsService.updateGift(
+      this.getUserId(req),
+      id,
+      dto,
+    );
+  }
+
+  @Patch(':id')
+  @ApiOperation({
+    summary: 'Sửa quà do mình gửi (PATCH)',
+  })
+  updateGift(
+    @Param('id') id: string,
+    @Body() dto: UpdateGiftDto,
+    @Req() req: AuthenticatedRequest,
+  ): Promise<any> {
+    return this.giftsService.updateGift(
+      this.getUserId(req),
+      id,
+      dto,
+    );
   }
 
   @Delete(':id')
-  @UseGuards(AuthGuard('jwt'))
-  @ApiBearerAuth()
-  @ApiOperation({ summary: 'Xóa hộp quà (Chính chủ)' })
-  @ApiParam({ name: 'id', description: 'ID của hộp quà' })
-  async deleteGift(@Param('id') id: string, @Req() req: any) {
-    return this.giftsService.deleteGift(req.user.userId, id);
+  @ApiOperation({
+    summary: 'Xóa quà do mình gửi',
+  })
+  deleteGift(
+    @Param('id') id: string,
+    @Req() req: AuthenticatedRequest,
+  ) {
+    return this.giftsService.deleteGift(
+      this.getUserId(req),
+      id,
+    );
   }
 }

@@ -89,9 +89,16 @@ export class AuthService {
             user: {
                 _id: user._id,
                 username: user.username,
+                email: user.email,
                 fullName: user.fullName,
                 role: user.role,
-                avatar: user.avatar
+                avatar: user.avatar,
+                coins: user.coins ?? 0,
+                snowflakes: user.snowflakes ?? 0,
+                isActive: user.isActive,
+                isVerified: user.isVerified,
+                createdAt: user.createdAt,
+                updatedAt: user.updatedAt
             }
         };
     }
@@ -141,7 +148,13 @@ export class AuthService {
                 throw new BadRequestException('Token Google không hợp lệ!');
             }
 
-            const { email, name, picture, sub } = data;
+            const { email, name, picture, sub, email_verified } = data;
+
+            if (!email || !email_verified) {
+                throw new UnauthorizedException(
+                    'Email Google chưa được xác thực!'
+                );
+            }
 
             let user = await this.usersService.findByEmail(email);
 
@@ -158,6 +171,19 @@ export class AuthService {
                 });
 
                 user = await this.usersService.activateUser((newUser as any)._id);
+            } else {
+                let changed = false;
+                if (picture && user.avatar !== picture) {
+                    user.avatar = picture;
+                    changed = true;
+                }
+                if (!user.isVerified) {
+                    user.isVerified = true;
+                    changed = true;
+                }
+                if (changed) {
+                    await user.save();
+                }
             }
 
             if (!user) throw new BadRequestException('Không thể khởi tạo tài khoản.');

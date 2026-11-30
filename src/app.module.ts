@@ -8,7 +8,8 @@ import { AuthModule } from './auth/auth.module';
 import { EmailModule } from './email/email.module';
 import { GiftsModule } from './gifts/gifts.module';
 import { WishesModule } from './wishes/wishes.module';
-import { SongsModule } from './songs/songs.module';
+import { TreesModule } from './trees/trees.module';
+import { GamesModule } from './games/games.module';
 
 @Module({
   imports: [
@@ -29,7 +30,8 @@ import { SongsModule } from './songs/songs.module';
     AuthModule,
     GiftsModule,
     WishesModule,
-    SongsModule,
+    TreesModule,
+    GamesModule,
   ],
   controllers: [AppController],
   providers: [AppService],
