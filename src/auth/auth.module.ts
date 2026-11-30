@@ -11,18 +11,23 @@ import { JwtStrategy } from './strategies/jwt.strategy';
 @Module({
   imports: [
     UsersModule,
-    PassportModule,
+    PassportModule.register({ defaultStrategy: 'jwt' }),
     JwtModule.registerAsync({
       imports: [ConfigModule],
       useFactory: async (configService: ConfigService) => ({
-        secret: configService.get<string>('JWT_SECRET') || 'MY_JWT_SECRET',
-        signOptions: { expiresIn: configService.get('JWT_EXPIRATION') || '1d' },
+        secret:
+          configService.get<string>('JWT_SECRET') ||
+          'MY_JWT_SECRET',
+        signOptions: {
+          expiresIn:
+            configService.get('JWT_EXPIRATION') || '7d',
+        },
       }),
       inject: [ConfigService],
     }),
   ],
   controllers: [AuthController],
   providers: [AuthService, LocalStrategy, JwtStrategy],
-  exports: [AuthService],
+  exports: [AuthService, PassportModule],
 })
 export class AuthModule {}
