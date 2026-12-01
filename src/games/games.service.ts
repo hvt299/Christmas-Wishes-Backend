@@ -87,12 +87,12 @@ const GIFT_TIER_LABELS: Record<string, string> = {
 
 // Quay may mắn
 const WHEEL_FREE = [
-    { value: 0, weight: 0.35 }, { value: 2, weight: 0.24 }, { value: 5, weight: 0.18 },
-    { value: 10, weight: 0.13 }, { value: 20, weight: 0.07 }, { value: 50, weight: 0.024 }, { value: 100, weight: 0.006 },
+    { value: 0, weight: 0.15 }, { value: 2, weight: 0.32 }, { value: 5, weight: 0.24 },
+    { value: 10, weight: 0.16 }, { value: 20, weight: 0.09 }, { value: 50, weight: 0.032 }, { value: 100, weight: 0.008 },
 ];
 const WHEEL_VIP = [
-    { value: 0, weight: 0.38 }, { value: 10, weight: 0.26 }, { value: 30, weight: 0.18 },
-    { value: 60, weight: 0.10 }, { value: 120, weight: 0.055 }, { value: 250, weight: 0.02 }, { value: 500, weight: 0.005 },
+    { value: 0, weight: 0.16 }, { value: 10, weight: 0.38 }, { value: 30, weight: 0.26 },
+    { value: 60, weight: 0.12 }, { value: 120, weight: 0.055 }, { value: 250, weight: 0.02 }, { value: 500, weight: 0.005 },
 ];
 const WHEEL_VIP_FEE = 40;
 
