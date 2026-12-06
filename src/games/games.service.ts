@@ -40,11 +40,14 @@ const DAILY_QUOTAS: Record<GameId, number | null> = {
 
 // Vật phẩm rơi Săn tuyết
 const SNOWFLAKE_ITEMS = [
-    { id: 'snow',    weight: 0.44, minV: 1,  maxV: 2,  fallMin: 5,   fallMax: 6   },
-    { id: 'crystal', weight: 0.11, minV: 3,  maxV: 5,  fallMin: 3.5, fallMax: 4.5 },
-    { id: 'gold',    weight: 0.07, minV: 6,  maxV: 10, fallMin: 2,   fallMax: 2.5 },
-    { id: 'coal',    weight: 0.21, minV: -2, maxV: -2, fallMin: 3.5, fallMax: 4.5 },
-    { id: 'shadow',  weight: 0.17, minV: -4, maxV: -4, fallMin: 3.5, fallMax: 4.5 },
+    { id: 'snow',    weight: 0.30, minV: 2,  maxV: 3,  fallMin: 3.6, fallMax: 4.6 },
+    { id: 'candy',   weight: 0.14, minV: 3,  maxV: 5,  fallMin: 3.0, fallMax: 3.8 },
+    { id: 'crystal', weight: 0.12, minV: 5,  maxV: 7,  fallMin: 2.5, fallMax: 3.3 },
+    { id: 'bell',    weight: 0.07, minV: 7,  maxV: 10, fallMin: 2.2, fallMax: 2.8 },
+    { id: 'gold',    weight: 0.05, minV: 10, maxV: 15, fallMin: 1.7, fallMax: 2.2 },
+    { id: 'gift',    weight: 0.02, minV: 15, maxV: 22, fallMin: 1.4, fallMax: 1.8 },
+    { id: 'coal',    weight: 0.17, minV: -2, maxV: -2, fallMin: 2.6, fallMax: 3.5 },
+    { id: 'shadow',  weight: 0.13, minV: -4, maxV: -4, fallMin: 2.5, fallMax: 3.3 },
 ];
 
 const SNOWFLAKE_DAY_MULT: Record<string, number> = { '12-24': 2, '12-25': 3 };
@@ -53,12 +56,12 @@ const SNOWFLAKE_FLOOR = 0;     // sàn điểm ván sau khi nhân hệ số
 
 // Lật thẻ
 const CARD_MILESTONES = [
-    { from: '12-01', to: '12-07', mult: 1,    maxFlips: 7,  trapCount: 5, previewSec: 4,   dailyQuota: 3, perfectBonus: 6,  key: 'week1' },
-    { from: '12-08', to: '12-14', mult: 1.25, maxFlips: 8,  trapCount: 5, previewSec: 3.5, dailyQuota: 3, perfectBonus: 8,  key: 'week2' },
-    { from: '12-15', to: '12-21', mult: 1.5,  maxFlips: 8,  trapCount: 6, previewSec: 3,   dailyQuota: 4, perfectBonus: 10, key: 'week3' },
-    { from: '12-22', to: '12-23', mult: 1.75, maxFlips: 9,  trapCount: 5, previewSec: 3,   dailyQuota: 4, perfectBonus: 12, key: 'week4' },
-    { from: '12-24', to: '12-24', mult: 2,    maxFlips: 10, trapCount: 4, previewSec: 3.5, dailyQuota: 5, perfectBonus: 15, key: 'xmas_eve' },
-    { from: '12-25', to: '12-25', mult: 3,    maxFlips: 10, trapCount: 3, previewSec: 4,   dailyQuota: 5, perfectBonus: 20, key: 'xmas_day' },
+    { from: '12-01', to: '12-07', mult: 1,    maxFlips: 7,  trapCount: 5, previewSec: 4,   dailyQuota: 3, perfectBonus: 8,  key: 'week1' },
+    { from: '12-08', to: '12-14', mult: 1.25, maxFlips: 8,  trapCount: 5, previewSec: 3.5, dailyQuota: 3, perfectBonus: 10, key: 'week2' },
+    { from: '12-15', to: '12-21', mult: 1.5,  maxFlips: 8,  trapCount: 6, previewSec: 3,   dailyQuota: 4, perfectBonus: 12, key: 'week3' },
+    { from: '12-22', to: '12-23', mult: 1.75, maxFlips: 9,  trapCount: 5, previewSec: 3,   dailyQuota: 4, perfectBonus: 15, key: 'week4' },
+    { from: '12-24', to: '12-24', mult: 2,    maxFlips: 10, trapCount: 4, previewSec: 3.5, dailyQuota: 5, perfectBonus: 18, key: 'xmas_eve' },
+    { from: '12-25', to: '12-25', mult: 3,    maxFlips: 10, trapCount: 3, previewSec: 4,   dailyQuota: 5, perfectBonus: 25, key: 'xmas_day' },
 ];
 const CARD_FLOOR = -10;
 
@@ -71,10 +74,10 @@ const GIFT_CONFIGS: Record<GiftMode, { fee: number; boxCount: number; openLimit:
 const GIFT_TIERS = [
     { id: 'coal',   mult: -0.3, weight: 0.10  },
     { id: 'empty',  mult:  0,   weight: 0.14  },
-    { id: 'small',  mult:  0.8, weight: 0.36  },
-    { id: 'medium', mult:  1.6, weight: 0.24  },
-    { id: 'large',  mult:  3.2, weight: 0.12  },
-    { id: 'super',  mult:  6,   weight: 0.035 },
+    { id: 'small',  mult:  0.9, weight: 0.36  },
+    { id: 'medium', mult:  1.75, weight: 0.24 },
+    { id: 'large',  mult:  3.5, weight: 0.12  },
+    { id: 'super',  mult:  6.5, weight: 0.035 },
 ];
 const GIFT_JACKPOT_VALUE = 2026;
 const GIFT_TIER_EMOJIS: Record<string, string> = {
@@ -87,12 +90,12 @@ const GIFT_TIER_LABELS: Record<string, string> = {
 
 // Quay may mắn
 const WHEEL_FREE = [
-    { value: 0, weight: 0.15 }, { value: 2, weight: 0.32 }, { value: 5, weight: 0.24 },
-    { value: 10, weight: 0.16 }, { value: 20, weight: 0.09 }, { value: 50, weight: 0.032 }, { value: 100, weight: 0.008 },
+    { value: 0, weight: 0.15 }, { value: 3, weight: 0.32 }, { value: 8, weight: 0.24 },
+    { value: 15, weight: 0.16 }, { value: 25, weight: 0.09 }, { value: 60, weight: 0.032 }, { value: 120, weight: 0.008 },
 ];
 const WHEEL_VIP = [
-    { value: 0, weight: 0.16 }, { value: 10, weight: 0.38 }, { value: 30, weight: 0.26 },
-    { value: 60, weight: 0.12 }, { value: 120, weight: 0.055 }, { value: 250, weight: 0.02 }, { value: 500, weight: 0.005 },
+    { value: 0, weight: 0.16 }, { value: 12, weight: 0.38 }, { value: 32, weight: 0.26 },
+    { value: 65, weight: 0.12 }, { value: 135, weight: 0.055 }, { value: 280, weight: 0.02 }, { value: 550, weight: 0.005 },
 ];
 const WHEEL_VIP_FEE = 40;
 
@@ -202,26 +205,33 @@ export class GamesService {
         return randomBytes(16).toString('hex');
     }
 
-    /** LCG-based seeded random [0, 1) */
+    /** Seeded random [0, 1) với avalanche mixer để các index liên tiếp hoàn toàn độc lập */
     private seededRandom(seed: string, index: number): number {
-        let h = 0;
+        let h = 0x811c9dc5;
         const str = seed + ':' + index;
         for (let i = 0; i < str.length; i++) {
-            h = Math.imul(31, h) + str.charCodeAt(i) | 0;
+            h ^= str.charCodeAt(i);
+            h = Math.imul(h, 0x01000193);
         }
-        h = h >>> 0;
-        return h / 0x100000000;
+        h ^= h >>> 16;
+        h = Math.imul(h, 0x85ebca6b);
+        h ^= h >>> 13;
+        h = Math.imul(h, 0xc2b2ae35);
+        h ^= h >>> 16;
+        return (h >>> 0) / 0x100000000;
     }
 
-    /** Chọn từ bảng weight dùng seeded random */
+    /** Chọn từ bảng weight dùng seeded random (hỗ trợ tổng weight bất kỳ) */
     private weightedChoice<T extends { weight: number }>(
         items: T[],
         rnd: number,
     ): T {
+        const total = items.reduce((sum, it) => sum + it.weight, 0);
+        const target = rnd * total;
         let acc = 0;
         for (const item of items) {
             acc += item.weight;
-            if (rnd < acc) return item;
+            if (target < acc) return item;
         }
         return items[items.length - 1];
     }
@@ -282,26 +292,76 @@ export class GamesService {
         const md = this.getVnMonthDay(now);
         const multiplier = SNOWFLAKE_DAY_MULT[md] ?? 1;
 
-        // Sinh lịch rơi từ seed (~25 vật phẩm trong 60 giây)
+        // Sinh lịch rơi cân đối (~50-60 vật phẩm trong 60s), không spam, không lặp 2-3 lượt gần nhất
         const dropSchedule: Array<{ itemId: string; spawnAt: number; x: number; value: number }> = [];
-        let spawnAt = 0;
+        const LANES = [0.10, 0.23, 0.36, 0.50, 0.64, 0.77, 0.90];
+        let spawnAt = 0.35;
         let idx = 0;
+        const recentLanes: number[] = [];
+        const recentItems: string[] = [];
 
-        while (spawnAt < SNOWFLAKE_DURATION) {
-            const rndItem = this.seededRandom(seed, idx++);
-            const rndX = this.seededRandom(seed, idx++);
-            const rndVal = this.seededRandom(seed, idx++);
+        while (spawnAt < SNOWFLAKE_DURATION - 1.5) {
+            const isMid = spawnAt >= 20 && spawnAt < 42;
+            const isFrenzy = spawnAt >= 42;
+
+            const rndWave = this.seededRandom(seed, idx++);
+            const doubleChance = isFrenzy ? 0.35 : isMid ? 0.25 : 0.15;
+            const waveCount = rndWave < doubleChance ? 2 : 1;
+
+            const usedWaveLanes = new Set<number>();
+            const usedWaveItems = new Set<string>();
+            for (let w = 0; w < waveCount; w++) {
+                const rndItem = this.seededRandom(seed, idx++);
+                const rndLane = this.seededRandom(seed, idx++);
+                const rndJitter = this.seededRandom(seed, idx++);
+                const rndVal = this.seededRandom(seed, idx++);
+
+                // Chọn làn tránh 2 làn gần nhất và tránh trùng trong cùng đợt
+                const availableLanes = LANES.map((_, i) => i).filter(
+                    (i) => !usedWaveLanes.has(i) && !recentLanes.includes(i),
+                );
+                const lanePool = availableLanes.length > 0
+                    ? availableLanes
+                    : LANES.map((_, i) => i).filter((i) => !usedWaveLanes.has(i));
+                const lane = lanePool[Math.floor(rndLane * lanePool.length)];
+                usedWaveLanes.add(lane);
+                recentLanes.push(lane);
+                if (recentLanes.length > 2) recentLanes.shift();
+
+                const jitter = (rndJitter - 0.5) * 0.05;
+                const x = parseFloat(Math.max(0.08, Math.min(0.92, LANES[lane] + jitter)).toFixed(4));
+
+                // Tránh lặp lại 2 vật phẩm gần nhất và trùng trong cùng đợt
+                const candidates = SNOWFLAKE_ITEMS.filter(
+                    (it) => !recentItems.includes(it.id) && !usedWaveItems.has(it.id),
+                );
+                const item = this.weightedChoice(
+                    candidates.length > 0 ? candidates : SNOWFLAKE_ITEMS,
+                    rndItem,
+                );
+                recentItems.push(item.id);
+                if (recentItems.length > 2) recentItems.shift();
+                usedWaveItems.add(item.id);
+
+                const value = item.minV === item.maxV
+                    ? item.minV
+                    : Math.floor(item.minV + rndVal * (item.maxV - item.minV + 1));
+
+                const offset = w * 0.24;
+                dropSchedule.push({
+                    itemId: item.id,
+                    spawnAt: parseFloat((spawnAt + offset).toFixed(2)),
+                    x,
+                    value,
+                });
+            }
+
             const rndGap = this.seededRandom(seed, idx++);
-
-            const item = this.weightedChoice(SNOWFLAKE_ITEMS, rndItem);
-            const x = rndX;
-            const value = item.minV === item.maxV
-                ? item.minV
-                : Math.floor(item.minV + rndVal * (item.maxV - item.minV + 1));
-            // Tăng tần suất rơi ở các giây cuối để tạo cao trào
-            const gap = spawnAt > 38 ? 0.7 + rndGap * 1.2 : 1.2 + rndGap * 2.5;
-
-            dropSchedule.push({ itemId: item.id, spawnAt: parseFloat(spawnAt.toFixed(2)), x, value });
+            const gap = isFrenzy
+                ? 0.50 + rndGap * 0.35
+                : isMid
+                ? 0.70 + rndGap * 0.45
+                : 0.95 + rndGap * 0.50;
             spawnAt += gap;
         }
 
@@ -345,13 +405,15 @@ export class GamesService {
         const { dropSchedule, multiplier } = gameData;
         const maxTime = SNOWFLAKE_DURATION + 5; // dung sai 5 giây
 
-        // Xác minh catchLog
+        // Xác minh catchLog (mỗi vật phẩm trong dropSchedule chỉ được tính tối đa 1 lần)
         let rawScore = 0;
+        const remainingDrops = [...dropSchedule];
         for (const entry of catchLog) {
             if (entry.caughtAt > maxTime) continue; // bỏ qua nếu vượt thời gian
-            const dropped = dropSchedule.find((d) => d.itemId === entry.itemId);
-            if (!dropped) continue;
-            rawScore += dropped.value;
+            const dropIdx = remainingDrops.findIndex((d) => d.itemId === entry.itemId);
+            if (dropIdx === -1) continue;
+            rawScore += remainingDrops[dropIdx].value;
+            remainingDrops.splice(dropIdx, 1);
         }
 
         // Nhân hệ số và áp sàn
@@ -438,17 +500,17 @@ export class GamesService {
         // Điền 16 thẻ
         const slots: Array<{ type: string; emoji?: string; rawScore: number }> = [];
         // 4 target
-        for (const t of targetCards) slots.push({ type: 'target', emoji: t, rawScore: 4 });
+        for (const t of targetCards) slots.push({ type: 'target', emoji: t, rawScore: 5 });
         // 2 bonus
-        slots.push({ type: 'bonus', emoji: '🎁', rawScore: 2 });
-        slots.push({ type: 'bonus', emoji: '🌙', rawScore: 2 });
+        slots.push({ type: 'bonus', emoji: '🎁', rawScore: 3 });
+        slots.push({ type: 'bonus', emoji: '🌙', rawScore: 3 });
         // 1 shield
         slots.push({ type: 'shield', rawScore: 0 });
         // traps
         for (let i = 0; i < milestone.trapCount; i++) slots.push({ type: 'trap', rawScore: -5 });
         // secret gift cho xmas
-        if (milestone.key === 'xmas_eve') slots.push({ type: 'secret_gift', rawScore: 6 });
-        if (milestone.key === 'xmas_day') slots.push({ type: 'big_gift', rawScore: 8 });
+        if (milestone.key === 'xmas_eve') slots.push({ type: 'secret_gift', rawScore: 8 });
+        if (milestone.key === 'xmas_day') slots.push({ type: 'big_gift', rawScore: 10 });
         // fill empty
         while (slots.length < 16) slots.push({ type: 'empty', rawScore: 0 });
 
