@@ -40,6 +40,11 @@ export class GamesController {
     }
 
     // ---- Lật thẻ ----
+    @Get('card-flip/active')
+    cardFlipActive(@Req() req: { user: { userId: string } }) {
+        return this.gamesService.cardFlipActive(req.user.userId);
+    }
+
     @Post('card-flip/start')
     cardFlipStart(@Req() req: { user: { userId: string } }) {
         return this.gamesService.cardFlipStart(req.user.userId);
