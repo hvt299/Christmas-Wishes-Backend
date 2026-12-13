@@ -46,7 +46,7 @@ const SNOWFLAKE_ITEMS = [
     { id: 'bell',    weight: 0.07, minV: 7,  maxV: 10, fallMin: 2.2, fallMax: 2.8 },
     { id: 'gold',    weight: 0.05, minV: 10, maxV: 15, fallMin: 1.7, fallMax: 2.2 },
     { id: 'gift',    weight: 0.02, minV: 15, maxV: 22, fallMin: 1.4, fallMax: 1.8 },
-    { id: 'coal',    weight: 0.17, minV: -2, maxV: -2, fallMin: 2.6, fallMax: 3.5 },
+    { id: 'coal',    weight: 0.17, minV: -3, maxV: -3, fallMin: 2.6, fallMax: 3.5 },
     { id: 'shadow',  weight: 0.13, minV: -4, maxV: -4, fallMin: 2.5, fallMax: 3.3 },
 ];
 
@@ -56,28 +56,28 @@ const SNOWFLAKE_FLOOR = 0;     // sàn điểm ván sau khi nhân hệ số
 
 // Lật thẻ
 const CARD_MILESTONES = [
-    { from: '12-01', to: '12-07', mult: 1,    maxFlips: 7,  trapCount: 5, previewSec: 4,   dailyQuota: 3, perfectBonus: 8,  key: 'week1' },
-    { from: '12-08', to: '12-14', mult: 1.25, maxFlips: 8,  trapCount: 5, previewSec: 3.5, dailyQuota: 3, perfectBonus: 10, key: 'week2' },
-    { from: '12-15', to: '12-21', mult: 1.5,  maxFlips: 8,  trapCount: 6, previewSec: 3,   dailyQuota: 4, perfectBonus: 12, key: 'week3' },
-    { from: '12-22', to: '12-23', mult: 1.75, maxFlips: 9,  trapCount: 5, previewSec: 3,   dailyQuota: 4, perfectBonus: 15, key: 'week4' },
-    { from: '12-24', to: '12-24', mult: 2,    maxFlips: 10, trapCount: 4, previewSec: 3.5, dailyQuota: 5, perfectBonus: 18, key: 'xmas_eve' },
-    { from: '12-25', to: '12-25', mult: 3,    maxFlips: 10, trapCount: 3, previewSec: 4,   dailyQuota: 5, perfectBonus: 25, key: 'xmas_day' },
+    { from: '12-01', to: '12-07', mult: 1, maxFlips: 7, trapCount: 5, previewSec: 4, dailyQuota: 3, perfectBonus: 8,  key: 'week1' },
+    { from: '12-08', to: '12-14', mult: 1, maxFlips: 7, trapCount: 6, previewSec: 4, dailyQuota: 3, perfectBonus: 10, key: 'week2' },
+    { from: '12-15', to: '12-21', mult: 1, maxFlips: 7, trapCount: 6, previewSec: 3, dailyQuota: 3, perfectBonus: 12, key: 'week3' },
+    { from: '12-22', to: '12-23', mult: 1, maxFlips: 7, trapCount: 6, previewSec: 3, dailyQuota: 3, perfectBonus: 15, key: 'week4' },
+    { from: '12-24', to: '12-24', mult: 2, maxFlips: 8, trapCount: 6, previewSec: 3, dailyQuota: 3, perfectBonus: 18, key: 'xmas_eve' },
+    { from: '12-25', to: '12-25', mult: 3, maxFlips: 8, trapCount: 6, previewSec: 3, dailyQuota: 3, perfectBonus: 22, key: 'xmas_day' },
 ];
-const CARD_FLOOR = -10;
+const CARD_FLOOR = 0;
 
 // Đoán quà
 const GIFT_CONFIGS: Record<GiftMode, { fee: number; boxCount: number; openLimit: number; c: number; jackpotWeight: number }> = {
-    small:  { fee: 60,  boxCount: 6,  openLimit: 2, c: 30, jackpotWeight: 0.005 },
-    medium: { fee: 160, boxCount: 9,  openLimit: 4, c: 40, jackpotWeight: 0.008 },
-    large:  { fee: 360, boxCount: 12, openLimit: 6, c: 60, jackpotWeight: 0.015 },
+    small:  { fee: 60,  boxCount: 6,  openLimit: 2, c: 30, jackpotWeight: 0.001 },
+    medium: { fee: 160, boxCount: 9,  openLimit: 4, c: 40, jackpotWeight: 0.0014 },
+    large:  { fee: 360, boxCount: 12, openLimit: 6, c: 60, jackpotWeight: 0.002 },
 };
 const GIFT_TIERS = [
-    { id: 'coal',   mult: -0.3, weight: 0.10  },
-    { id: 'empty',  mult:  0,   weight: 0.14  },
-    { id: 'small',  mult:  0.9, weight: 0.36  },
-    { id: 'medium', mult:  1.75, weight: 0.24 },
-    { id: 'large',  mult:  3.5, weight: 0.12  },
-    { id: 'super',  mult:  6.5, weight: 0.035 },
+    { id: 'coal',   mult: -0.3, weight: 0.10 },
+    { id: 'empty',  mult:  0,   weight: 0.16 },
+    { id: 'small',  mult:  0.6, weight: 0.32 },
+    { id: 'medium', mult:  1.1, weight: 0.24 },
+    { id: 'large',  mult:  2.1, weight: 0.14 },
+    { id: 'super',  mult:  4.5, weight: 0.04 },
 ];
 const GIFT_JACKPOT_VALUE = 2026;
 const GIFT_TIER_EMOJIS: Record<string, string> = {
@@ -94,8 +94,8 @@ const WHEEL_FREE = [
     { value: 15, weight: 0.16 }, { value: 25, weight: 0.09 }, { value: 60, weight: 0.032 }, { value: 120, weight: 0.008 },
 ];
 const WHEEL_VIP = [
-    { value: 0, weight: 0.16 }, { value: 12, weight: 0.38 }, { value: 32, weight: 0.26 },
-    { value: 65, weight: 0.12 }, { value: 135, weight: 0.055 }, { value: 280, weight: 0.02 }, { value: 550, weight: 0.005 },
+    { value: 0, weight: 0.070 }, { value: 20, weight: 0.440 }, { value: 40, weight: 0.330 },
+    { value: 60, weight: 0.095 }, { value: 100, weight: 0.047 }, { value: 240, weight: 0.013 }, { value: 500, weight: 0.005 },
 ];
 const WHEEL_VIP_FEE = 40;
 
@@ -103,12 +103,23 @@ const WHEEL_VIP_FEE = 40;
 
 @Injectable()
 export class GamesService {
+    private readonly paidActionCooldown = new Map<string, number>();
+
     constructor(
         @InjectModel(SnowflakeLedger.name) private ledgerModel: Model<SnowflakeLedgerDocument>,
         @InjectModel(GameSession.name) private sessionModel: Model<GameSessionDocument>,
         @InjectModel(DailyQuota.name) private quotaModel: Model<DailyQuotaDocument>,
         @InjectModel(User.name) private userModel: Model<UserDocument>,
     ) {}
+
+    private enforceCooldown(key: string, cooldownMs = 1000): void {
+        const now = Date.now();
+        const prev = this.paidActionCooldown.get(key) ?? 0;
+        if (now - prev < cooldownMs) {
+            throw new HttpException('Thao tác quá nhanh, vui lòng thử lại sau giây lát.', HttpStatus.TOO_MANY_REQUESTS);
+        }
+        this.paidActionCooldown.set(key, now);
+    }
 
     // ----------------------------------------------------------
     // TIỆN ÍCH
@@ -245,13 +256,17 @@ export class GamesService {
         const md = this.getVnMonthDay(now);
 
         const games: GameId[] = ['snowflake', 'card-flip', 'gift-guess', 'lucky-wheel'];
+        const isNewYearBonusPeriod = md >= '12-26' && md <= '12-31';
         const results = await Promise.all(
             games.map(async (game) => {
                 const { openMD, closeMD } = GAME_WINDOWS[game];
-                const isOpen = closeMD === '01-01'
+                const wraps = closeMD < openMD;
+                const isOpen = wraps
                     ? md >= openMD || md < closeMD
                     : md >= openMD && md < closeMD;
-                const isBefore = md < openMD;
+                const isBefore = wraps
+                    ? md >= closeMD && md >= '02-01' && md < openMD
+                    : md >= '02-01' && md < openMD;
 
                 const maxQuota = game === 'card-flip'
                     ? (this.getCardMilestone(md)?.dailyQuota ?? 3)
@@ -266,13 +281,29 @@ export class GamesService {
                     quotaUsed = q?.usedCount ?? 0;
                 }
 
+                let nyVipFreeAvailable = false;
+                if (game === 'lucky-wheel' && isNewYearBonusPeriod && userId) {
+                    const nyQ = await this.quotaModel.findOne({
+                        userId: new Types.ObjectId(userId),
+                        game: 'lucky-wheel-ny',
+                        dayKey,
+                    });
+                    nyVipFreeAvailable = (nyQ?.usedCount ?? 0) < 1;
+                }
+
                 let status: string;
                 if (!isOpen && isBefore) status = 'coming_soon';
                 else if (!isOpen) status = 'closed';
                 else if (maxQuota !== null && quotaUsed >= maxQuota) status = 'quota_reached';
                 else status = 'open';
 
-                return { game, status, quotaUsed, quotaMax: maxQuota };
+                return {
+                    game,
+                    status,
+                    quotaUsed,
+                    quotaMax: maxQuota,
+                    ...(game === 'lucky-wheel' ? { nyVipFreeAvailable } : {}),
+                };
             }),
         );
         return results;
@@ -405,14 +436,20 @@ export class GamesService {
         const { dropSchedule, multiplier } = gameData;
         const maxTime = SNOWFLAKE_DURATION + 5; // dung sai 5 giây
 
-        // Xác minh catchLog (mỗi vật phẩm trong dropSchedule chỉ được tính tối đa 1 lần)
+        // Xác minh catchLog (mỗi vật phẩm trong dropSchedule chỉ được tính tối đa 1 lần, kiểm tra cửa sổ thời gian & sàn 0)
         let rawScore = 0;
         const remainingDrops = [...dropSchedule];
-        for (const entry of catchLog) {
-            if (entry.caughtAt > maxTime) continue; // bỏ qua nếu vượt thời gian
-            const dropIdx = remainingDrops.findIndex((d) => d.itemId === entry.itemId);
+        const sortedLog = [...catchLog].slice(0, dropSchedule.length).sort((a, b) => a.caughtAt - b.caughtAt);
+        for (const entry of sortedLog) {
+            if (typeof entry.caughtAt !== 'number' || entry.caughtAt < 0 || entry.caughtAt > maxTime) continue;
+            const dropIdx = remainingDrops.findIndex((d) => {
+                if (d.itemId !== entry.itemId) return false;
+                const itemDef = SNOWFLAKE_ITEMS.find((it) => it.id === d.itemId);
+                const maxFall = itemDef?.fallMax ?? 5;
+                return entry.caughtAt >= Math.max(0, d.spawnAt - 0.5) && entry.caughtAt <= d.spawnAt + maxFall + 2.5;
+            });
             if (dropIdx === -1) continue;
-            rawScore += remainingDrops[dropIdx].value;
+            rawScore = Math.max(SNOWFLAKE_FLOOR, rawScore + remainingDrops[dropIdx].value);
             remainingDrops.splice(dropIdx, 1);
         }
 
@@ -523,6 +560,48 @@ export class GamesService {
         return slots.slice(0, 16);
     }
 
+    async cardFlipActive(userId: string) {
+        const session = await this.sessionModel
+            .findOne({
+                userId: new Types.ObjectId(userId),
+                game: 'card-flip',
+                status: 'pending',
+                expiresAt: { $gt: new Date() },
+            })
+            .sort({ createdAt: -1 });
+
+        if (!session) return { active: false };
+
+        const gd = session.gameData as {
+            layout: Array<{ type: string; emoji?: string; rawScore: number }>;
+            flipsUsed: number; maxFlips: number; rawScore: number;
+            shieldAvailable: boolean; flippedIndices: number[];
+            targetFound: number; isDone: boolean; milestone: string;
+            multiplier: number;
+        };
+
+        if (gd.isDone) return { active: false };
+
+        const flippedSet = new Set(gd.flippedIndices);
+        return {
+            active: true,
+            sessionId: session._id.toString(),
+            milestone: gd.milestone,
+            multiplier: gd.multiplier,
+            maxFlips: gd.maxFlips,
+            flipsLeft: Math.max(0, gd.maxFlips - gd.flipsUsed),
+            rawScore: gd.rawScore,
+            shieldActive: gd.shieldAvailable,
+            targetCards: gd.layout.filter((c) => c.type === 'target').map((c) => c.emoji ?? ''),
+            targetsFound: gd.targetFound,
+            cards: gd.layout.map((card, index) => ({
+                index,
+                isFlipped: flippedSet.has(index),
+                ...(flippedSet.has(index) ? { cardType: card.type, emoji: card.emoji } : {}),
+            })),
+        };
+    }
+
     async cardFlipStart(userId: string) {
         const now = new Date();
         this.checkWindow('card-flip', now);
@@ -597,8 +676,17 @@ export class GamesService {
             shieldAvailable: boolean; flippedIndices: number[];
             targetFound: number; targetTotal: number;
             isPerfect: boolean; isDone: boolean; milestone: string;
-            multiplier: number;
+            multiplier: number; lastFlipAt?: number;
         };
+
+        if (!Number.isInteger(cardIndex) || cardIndex < 0 || cardIndex >= gd.layout.length) {
+            throw new BadRequestException('Chỉ số thẻ không hợp lệ.');
+        }
+        const nowMs = Date.now();
+        if (gd.lastFlipAt && nowMs - gd.lastFlipAt < 180) {
+            throw new HttpException('Thao tác quá nhanh.', HttpStatus.TOO_MANY_REQUESTS);
+        }
+        gd.lastFlipAt = nowMs;
 
         if (gd.isDone) throw new BadRequestException('Ván đã kết thúc.');
         if (gd.flippedIndices.includes(cardIndex)) throw new BadRequestException('Thẻ này đã lật.');
@@ -668,10 +756,9 @@ export class GamesService {
         },
     ) {
         const milestoneObj = CARD_MILESTONES.find((m) => m.key === gd.milestone);
-        const bonusAmt = milestoneObj?.perfectBonus ?? 6;
+        const bonusAmt = milestoneObj?.perfectBonus ?? 8;
         const perfectBonus = gd.isPerfect && gd.targetFound >= gd.targetTotal ? bonusAmt : 0;
-        const rawTotal = Math.max(CARD_FLOOR, gd.rawScore + perfectBonus);
-        const finalScore = Math.round(rawTotal * gd.multiplier);
+        const finalScore = Math.max(CARD_FLOOR, Math.round((gd.rawScore + perfectBonus) * gd.multiplier));
 
         const user = await this.userModel.findById(new Types.ObjectId(userId));
         const newBalance = Math.max(0, (user?.snowflakes ?? 0) + finalScore);
@@ -701,23 +788,26 @@ export class GamesService {
     // ----------------------------------------------------------
 
     async giftGuessStart(userId: string, mode: GiftMode) {
+        this.enforceCooldown(`gift:${userId}`, 1000);
         const now = new Date();
         this.checkWindow('gift-guess', now);
         const dayKey = this.getVnDayKey(now);
         const cfg = GIFT_CONFIGS[mode];
+        const md = this.getVnMonthDay(now);
+        const dayMultiplier = md === '12-24' ? 2 : md === '12-25' ? 3 : 1;
+        const effectiveFee = cfg.fee * dayMultiplier;
+        const effectiveC = cfg.c * dayMultiplier;
 
-        const newBalance = await this.atomicDeduct(userId, cfg.fee);
+        const newBalance = await this.atomicDeduct(userId, effectiveFee);
 
         await this.writeLedger({
-            userId, game: 'gift-guess', amount: -cfg.fee,
+            userId, game: 'gift-guess', amount: -effectiveFee,
             balanceAfter: newBalance, sessionId: 'pending', dayKey,
         });
 
         const seed = this.generateSeed();
-        const md = this.getVnMonthDay(now);
-        const dayMultiplier = md === '12-24' ? 2 : md === '12-25' ? 3 : 1;
 
-        // Sinh bảng thưởng cho các hộp (nhân 2 hoặc nhân 3 vào 24/12 & 25/12)
+        // Sinh bảng thưởng cho các hộp (cả phí lẫn thưởng đều nhân theo ngày lễ 24/12 & 25/12)
         const boxes = Array.from({ length: cfg.boxCount }, (_, i) => {
             const rnd = this.seededRandom(seed, i);
             const jackpotRnd = this.seededRandom(seed, cfg.boxCount + i);
@@ -725,10 +815,11 @@ export class GamesService {
                 return { tierId: 'jackpot', reward: GIFT_JACKPOT_VALUE * dayMultiplier };
             }
             const tier = this.weightedChoice(GIFT_TIERS, rnd);
-            const baseReward = Math.round(tier.mult * cfg.c);
-            const reward = baseReward > 0 ? baseReward * dayMultiplier : baseReward;
+            const reward = Math.round(tier.mult * effectiveC);
             return { tierId: tier.id, reward };
         });
+
+        const effectiveCfg = { ...cfg, fee: effectiveFee, c: effectiveC };
 
         const session = await this.sessionModel.create({
             userId: new Types.ObjectId(userId),
@@ -736,17 +827,17 @@ export class GamesService {
             seed,
             status: 'pending',
             dayKey,
-            gameData: { mode, cfg, boxes, openedCount: 0, runningTotal: 0, openedIndices: [] },
+            gameData: { mode, cfg: effectiveCfg, boxes, openedCount: 0, runningTotal: 0, openedIndices: [] },
             expiresAt: new Date(Date.now() + 30 * 60 * 1000), // 30 phút
         });
 
         return {
             sessionId: session._id.toString(),
             mode,
-            fee: cfg.fee,
+            fee: effectiveFee,
             boxCount: cfg.boxCount,
             openLimit: cfg.openLimit,
-            c: cfg.c,
+            c: effectiveC,
         };
     }
 
@@ -833,14 +924,36 @@ export class GamesService {
     // ----------------------------------------------------------
 
     async luckyWheelSpin(userId: string, mode: WheelMode) {
+        this.enforceCooldown(`wheel:${userId}`, 1000);
         const now = new Date();
         this.checkWindow('lucky-wheel', now);
         const dayKey = this.getVnDayKey(now);
+        const md = this.getVnMonthDay(now);
+        const dayMultiplier = md === '12-24' ? 2 : md === '12-25' ? 3 : 1;
+        let effectiveFee = mode === 'vip' ? WHEEL_VIP_FEE * dayMultiplier : 0;
+        let isNewYearBonus = false;
 
         if (mode === 'free') {
             await this.checkAndIncrementQuota(userId, 'lucky-wheel', dayKey, 1);
         } else {
-            await this.atomicDeduct(userId, WHEEL_VIP_FEE);
+            // Lì xì Tân Niên (26–31/12): tặng 1 lượt VIP miễn phí mỗi ngày
+            if (md >= '12-26' && md <= '12-31') {
+                const uId = new Types.ObjectId(userId);
+                const nyQuota = await this.quotaModel.findOneAndUpdate(
+                    { userId: uId, game: 'lucky-wheel-ny', dayKey },
+                    { $inc: { usedCount: 1 } },
+                    { upsert: true, new: true, setDefaultsOnInsert: true },
+                );
+                if (nyQuota && nyQuota.usedCount <= 1) {
+                    effectiveFee = 0;
+                    isNewYearBonus = true;
+                } else {
+                    await this.quotaModel.updateOne({ userId: uId, game: 'lucky-wheel-ny', dayKey }, { $inc: { usedCount: -1 } });
+                }
+            }
+            if (effectiveFee > 0) {
+                await this.atomicDeduct(userId, effectiveFee);
+            }
         }
 
         const slots = mode === 'free' ? WHEEL_FREE : WHEEL_VIP;
@@ -848,8 +961,6 @@ export class GamesService {
         const chosen = this.weightedChoice(slots, rnd);
         const resultIndex = slots.findIndex((s) => s === chosen);
 
-        const md = this.getVnMonthDay(now);
-        const dayMultiplier = md === '12-24' ? 2 : md === '12-25' ? 3 : 1;
         const wonValue = chosen.value * dayMultiplier;
 
         const user = await this.userModel.findById(new Types.ObjectId(userId));
@@ -860,8 +971,8 @@ export class GamesService {
         );
 
         const sessionId = this.generateSeed();
-        if (wonValue !== 0 || mode === 'vip') {
-            const amount = mode === 'vip' ? wonValue - WHEEL_VIP_FEE : wonValue;
+        if (wonValue !== 0 || effectiveFee > 0) {
+            const amount = mode === 'vip' ? wonValue - effectiveFee : wonValue;
             await this.writeLedger({
                 userId, game: 'lucky-wheel',
                 amount: amount !== 0 ? amount : wonValue,
@@ -872,7 +983,7 @@ export class GamesService {
 
         const label = wonValue === 0 ? 'Chúc bạn may mắn lần sau' : `+${wonValue} ❄️`;
 
-        return { mode, value: wonValue, label, newBalance, resultIndex, multiplier: dayMultiplier };
+        return { mode, value: wonValue, label, newBalance, resultIndex, multiplier: dayMultiplier, fee: effectiveFee, isNewYearBonus };
     }
 
     // ----------------------------------------------------------
