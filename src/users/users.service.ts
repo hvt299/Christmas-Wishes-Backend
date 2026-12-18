@@ -13,7 +13,7 @@ export class UsersService {
     private jwtService: JwtService
   ) { }
 
-  async create(createUserDto: CreateUserDto): Promise<User> {
+  async create(createUserDto: CreateUserDto, isVerified = false): Promise<UserDocument> {
     const { username, email, password } = createUserDto;
 
     const existingUser = await this.userModel.findOne({
@@ -30,9 +30,54 @@ export class UsersService {
     const newUser = new this.userModel({
       ...createUserDto,
       password: hashedPassword,
+      isVerified,
     });
 
     return newUser.save();
+  }
+
+  async findOrCreateGoogleUser(
+    profile: Omit<CreateUserDto, 'username'>,
+    legacyUsername: string
+  ): Promise<UserDocument | null> {
+    const baseUsername = profile.email.split('@')[0];
+    let suffix = 0;
+
+    while (true) {
+      const user = await this.findByEmail(profile.email);
+      if (user && (!user.isActive || user.username !== legacyUsername)) {
+        return user;
+      }
+
+      const username = suffix === 0 ? baseUsername : `${baseUsername}_${suffix}`;
+      if (user?.username === username) {
+        return user;
+      }
+
+      if (await this.findByUsernameOrEmail(username)) {
+        suffix++;
+        continue;
+      }
+
+      try {
+        if (user) {
+          const updatedUser = await this.userModel.findOneAndUpdate(
+            { _id: user._id, username: legacyUsername, isActive: true },
+            { username },
+            { new: true }
+          ).exec();
+          if (updatedUser) return updatedUser;
+        } else {
+          return await this.create({ ...profile, username }, true);
+        }
+      } catch (error) {
+        // Both applications may attempt to register or rename a user concurrently.
+        const duplicateKey = (error as { code?: number })?.code === 11000;
+        if (!duplicateKey && !(error instanceof BadRequestException)) {
+          throw error;
+        }
+      }
+    }
   }
 
   async findByUsernameOrEmail(identifier: string): Promise<UserDocument | null> {

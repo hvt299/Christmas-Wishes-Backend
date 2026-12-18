@@ -156,22 +156,15 @@ export class AuthService {
                 );
             }
 
-            let user = await this.usersService.findByEmail(email);
+            const randomPassword = crypto.randomBytes(16).toString('hex') + 'A1@';
+            const user = await this.usersService.findOrCreateGoogleUser({
+                email,
+                password: randomPassword,
+                fullName: name || 'Người dùng Google',
+                avatar: picture
+            }, `google_${sub.substring(0, 8)}`);
 
-            if (!user) {
-                const randomPassword = crypto.randomBytes(16).toString('hex') + 'A1@';
-                const username = `google_${sub.substring(0, 8)}`;
-
-                const newUser = await this.usersService.create({
-                    username: username,
-                    email: email,
-                    password: randomPassword,
-                    fullName: name || 'Người dùng Google',
-                    avatar: picture
-                });
-
-                user = await this.usersService.activateUser((newUser as any)._id);
-            } else {
+            if (user) {
                 let changed = false;
                 if (picture && user.avatar !== picture) {
                     user.avatar = picture;
